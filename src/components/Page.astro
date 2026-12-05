@@ -1,0 +1,274 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import Portrait from './Portrait.astro';
+import { site, whatsappUrl, mapsUrl, telHref } from '../site.config.mjs';
+
+interface Props { lang: 'ar' | 'en' }
+const { lang } = Astro.props;
+const t = site.text[lang];
+const other = lang === 'ar' ? 'en' : 'ar';
+const otherPath = other === 'ar' ? '/' : '/en/';
+const wa = whatsappUrl(lang);
+const c = site.contact;
+const phones = [
+  ...c.phones,
+  ...(c.thirdPhone ? [{ id: 'third', tel: c.thirdPhone, display: c.thirdPhone, label: c.thirdPhoneLabel }] : []),
+];
+const primaryCall = c.phones[0];
+const socials = [
+  { key: 'facebook', label: 'Facebook', url: site.social.facebook },
+  { key: 'instagram', label: 'Instagram', url: site.social.instagram },
+].filter((s) => s.url);
+const year = new Date().getFullYear();
+const sections = ['about', 'services', 'team', 'contact'] as const;
+---
+<Base lang={lang}>
+  <a class="skip" href="#main">{t.skip}</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label={site.name[lang]}>
+        <Logo alt="" width={44} sizes="44px" class="brand__logo" />
+        <span class="brand__name">{site.shortName[lang]}</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label={t.navLabel} data-nav>
+        <ul>
+          {sections.map((s) => <li><a href={`#${s}`}>{t.nav[s]}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a class="lang-switch" href={otherPath} hreflang={other} lang={other} aria-label={t.switchAria} data-lang-switch>
+          <Icon name="globe" size={18} />
+          <span>{t.switchLabel}</span>
+        </a>
+        <a class="btn btn--wa btn--sm header__wa" href={wa} target="_blank" rel="noopener" aria-label={t.whatsappAria}>
+          <Icon name="whatsapp" size={18} /><span class="header__wa-text">{t.whatsapp}</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+          <Icon name="menu" size={22} class="i-open" /><Icon name="close" size={22} class="i-close" />
+          <span class="sr-only">{t.menu}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__logo">
+          <Logo alt={t.logoAlt} width={420} sizes="(min-width: 900px) 420px, 200px" eager />
+        </div>
+        <div class="hero__text">
+          <p class="eyebrow">{t.hero.eyebrow}</p>
+          <h1 class="hero__title">{site.name[lang]}</h1>
+          <p class="hero__lead">{t.hero.lead}</p>
+          <div class="hero__ctas">
+            <a class="btn btn--wa btn--lg" href={wa} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={22} /><span>{t.hero.whatsapp}</span>
+            </a>
+            <a class="btn btn--outline btn--lg" href={telHref(primaryCall.display)}>
+              <Icon name="phone" size={20} /><span>{t.call}</span>
+              <bdi class="ltr" dir="ltr">{primaryCall.display}</bdi>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT STRIP -->
+    <div class="strip">
+      <ul class="container strip__list">
+        <li>
+          <Icon name="whatsapp" size={20} />
+          <a href={wa} target="_blank" rel="noopener"><span class="strip__label">{t.whatsapp}</span> <bdi dir="ltr" class="ltr">{c.phones[1].display}</bdi></a>
+        </li>
+        <li>
+          <Icon name="phone" size={20} />
+          <a href={telHref(c.phones[3].display)}><span class="strip__label">{c.phones[3].label[lang]}</span> <bdi dir="ltr" class="ltr">{c.phones[3].display}</bdi></a>
+        </li>
+        <li>
+          <Icon name="pin" size={20} />
+          <a href={mapsUrl()} target="_blank" rel="noopener">{lang === 'ar' ? 'المرقبات، دبي' : 'Al Muraqqabat, Dubai'}</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about reveal">
+        <div class="about__mark" aria-hidden="true"><Icon name="scales" size={56} /></div>
+        <div>
+          <h2 class="section__title" id="about-title">{t.about.title}</h2>
+          {t.about.body.map((p) => <p class="about__p">{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES (from site.services — add more items there) -->
+    <section class="section section--alt" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="services-title">{t.services.title}</h2>
+        <ul class="cards cards--services">
+          {site.services.map((s) => (
+            <li class="card service reveal">
+              <span class="icon-ring"><Icon name={s.icon} size={30} /></span>
+              <h3 class="card__title">{s.title[lang]}</h3>
+              <p class="card__text">{s.text[lang]}</p>
+              <a class="link-arrow" href={wa} target="_blank" rel="noopener">
+                <Icon name="whatsapp" size={18} /><span>{t.services.ask}</span><Icon name="arrow" size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="team-title">{t.team.title}</h2>
+        <ul class="cards cards--team">
+          {site.team.map((m) => (
+            <li class="card person reveal">
+              <Portrait id={m.id} alt={m.alt[lang]} />
+              <h3 class="person__name">{m.name[lang]}</h3>
+              <p class="person__role">{m.role[lang]}</p>
+              {m.credential && <p class="person__cred">{m.credential[lang]}</p>}
+              <ul class="person__contact">
+                {m.phones.map((ph) => (
+                  <li><Icon name="phone" size={18} /><span class="sr-only">{t.team.phone}: </span><a href={telHref(ph)}><bdi dir="ltr" class="ltr">{ph}</bdi></a></li>
+                ))}
+                <li><Icon name="mail" size={18} /><span class="sr-only">{t.team.email}: </span><a href={`mailto:${m.email}`}><bdi dir="ltr" class="ltr">{m.email}</bdi></a></li>
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA BAND -->
+    <section class="band" aria-labelledby="cta-title">
+      <div class="container band__inner reveal">
+        <div>
+          <h2 class="band__title" id="cta-title">{t.cta.title}</h2>
+          <p class="band__text">{t.cta.text}</p>
+        </div>
+        <div class="band__ctas">
+          <a class="btn btn--wa btn--lg" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} /><span>{t.whatsapp}</span></a>
+          <a class="btn btn--gold btn--lg" href={telHref(primaryCall.display)}><Icon name="phone" size={20} /><span>{t.call}</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="contact-title">{t.contact.title}</h2>
+        <div class="contact">
+          <div class="card contact__col reveal">
+            <h3 class="contact__h">{t.contact.phones}</h3>
+            <ul class="clist">
+              {phones.map((p) => (
+                <li>
+                  <span class="icon-ring icon-ring--sm"><Icon name={p.id === 'whatsapp' ? 'whatsapp' : 'phone'} size={18} /></span>
+                  <span class="clist__body">
+                    <span class="clist__label">{p.label[lang]}</span>
+                    <a href={telHref(p.display)}><bdi dir="ltr" class="ltr">{p.display}</bdi></a>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <h3 class="contact__h">{t.contact.emails}</h3>
+            <ul class="clist">
+              {c.emails.map((e) => (
+                <li>
+                  <span class="icon-ring icon-ring--sm"><Icon name="mail" size={18} /></span>
+                  <span class="clist__body"><a href={`mailto:${e}`} class="clist__email"><bdi dir="ltr" class="ltr">{e}</bdi></a></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="card contact__col reveal">
+            <h3 class="contact__h">{t.contact.address}</h3>
+            <address class="address">
+              <span class="icon-ring icon-ring--sm"><Icon name="pin" size={18} /></span>
+              <span>{c.address[lang]}</span>
+            </address>
+            <div class="contact__btns">
+              <a class="btn btn--outline" href={mapsUrl()} target="_blank" rel="noopener">
+                <Icon name="pin" size={18} /><span>{t.contact.maps}</span><span class="sr-only"> {t.contact.newTab}</span>
+              </a>
+              <a class="btn btn--wa" href={wa} target="_blank" rel="noopener">
+                <Icon name="whatsapp" size={20} /><span>{t.whatsapp}</span> <bdi dir="ltr" class="ltr">{c.phones[1].display}</bdi>
+              </a>
+            </div>
+            {socials.length > 0 && (
+              <>
+                <h3 class="contact__h">{t.contact.social}</h3>
+                <ul class="socials">
+                  {socials.map((s) => (
+                    <li>
+                      <a class="social" href={s.url} target="_blank" rel="noopener" aria-label={`${s.label} ${t.contact.newTab}`}>
+                        <Icon name={s.key} size={22} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <Logo alt="" width={56} sizes="56px" />
+      <p class="footer__name">{site.name[lang]}</p>
+      <p class="footer__copy">
+        {lang === 'ar'
+          ? <>© <bdi>{year}</bdi> {site.name.ar}. {t.footer.rights}.</>
+          : <>© {year} {site.name.en}. {t.footer.rights}.</>}
+      </p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href={wa} target="_blank" rel="noopener" aria-label={t.whatsappAria}>
+    <Icon name="whatsapp" size={30} />
+  </a>
+
+  <script>
+    // Mobile menu
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const nav = document.querySelector<HTMLElement>('[data-nav]');
+    const setOpen = (open: boolean) => {
+      toggle?.setAttribute('aria-expanded', String(open));
+      nav?.classList.toggle('is-open', open);
+    };
+    toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+    // Language switch keeps the current section hash
+    document.querySelector<HTMLAnchorElement>('[data-lang-switch]')?.addEventListener('click', (e) => {
+      const a = e.currentTarget as HTMLAnchorElement;
+      if (location.hash) { e.preventDefault(); location.href = a.pathname + location.hash; }
+    });
+
+    // Subtle entrance animation (skipped entirely for reduced motion — see CSS)
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach((el) => io.observe(el));
+    } else items.forEach((el) => el.classList.add('is-in'));
+  </script>
+</Base>

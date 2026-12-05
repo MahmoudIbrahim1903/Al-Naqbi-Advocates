@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+public/images/generated/
+*.log
+.DS_Store
+src/generated/
+public/favicon.svg
+public/favicon-32.png
+public/apple-touch-icon.png
+public/icon-*.png
+screenshots/

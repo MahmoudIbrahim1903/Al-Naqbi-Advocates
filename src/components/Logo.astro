@@ -1,0 +1,32 @@
+---
+// Renders the processed logo (cut-out or dark panel, see `logoMode` in site.config)
+// or, if no logo file has been supplied yet, the gold scales emblem.
+import manifest from '../generated/images.json';
+import { site } from '../site.config.mjs';
+import Icon from './Icon.astro';
+
+interface Props { alt: string; width: number; sizes?: string; eager?: boolean; class?: string }
+const { alt, width, sizes = `${width}px`, eager = false, class: cls = '' } = Astro.props;
+const logo = manifest.logo as null | { widths: number[]; ratio: number; base: string };
+const panel = site.logoMode === 'panel';
+const base = logo ? (panel ? logo.base + '-panel' : logo.base) : '';
+const fallbackExt = panel ? 'jpg' : 'png';
+const height = logo ? Math.round(width * logo.ratio) : width;
+const srcset = (ext: string) => logo!.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+const fallbackW = logo ? logo.widths.find((w) => w >= width) ?? logo.widths.at(-1) : 0;
+---
+{logo ? (
+  <picture class:list={['logo', panel && 'logo--panel', cls]}>
+    <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+    <img
+      src={`${base}-${fallbackW}.${fallbackExt}`} srcset={srcset(fallbackExt)} sizes={sizes}
+      width={width} height={height} alt={alt}
+      loading={eager ? 'eager' : 'lazy'} decoding="async"
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  </picture>
+) : (
+  <span class:list={['logo', 'logo--emblem', cls]} role="img" aria-label={alt} style={`--s:${width}px`}>
+    <Icon name="scales" size={Math.round(width * 0.62)} />
+  </span>
+)}

@@ -1,0 +1,106 @@
+---
+import '@fontsource/cairo/arabic-400.css';
+import '@fontsource/cairo/latin-400.css';
+import '@fontsource/cairo/arabic-600.css';
+import '@fontsource/cairo/latin-600.css';
+import '@fontsource/cairo/arabic-700.css';
+import '@fontsource/cairo/latin-700.css';
+import '@fontsource/cairo/arabic-800.css';
+import '@fontsource/cairo/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-700.css';
+import '../styles/global.css';
+import cairoArabic400 from '@fontsource/cairo/files/cairo-arabic-400-normal.woff2?url';
+import cairoArabic800 from '@fontsource/cairo/files/cairo-arabic-800-normal.woff2?url';
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import cormorant700 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2?url';
+import manifest from '../generated/images.json';
+import { site } from '../site.config.mjs';
+
+interface Props { lang: 'ar' | 'en' }
+const { lang } = Astro.props;
+const t = site.text[lang];
+const origin = site.url.replace(/\/$/, '');
+const paths = { ar: '/', en: '/en/' };
+const canonical = origin + paths[lang];
+const ogImage = origin + (manifest.og ?? '/images/generated/og.png');
+const preloadFonts = lang === 'ar' ? [cairoArabic400, cairoArabic800] : [inter400, cormorant700];
+const logo = manifest.logo as null | { widths: number[]; base: string };
+const heroLogoBase = logo ? (site.logoMode === 'panel' ? logo.base + '-panel' : logo.base) : null;
+
+const c = site.contact;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: site.name[lang],
+  alternateName: site.name[lang === 'ar' ? 'en' : 'ar'],
+  url: canonical,
+  ...(logo ? { logo: origin + logo.base + '-' + logo.widths.at(-1) + '.png', image: ogImage } : { image: ogImage }),
+  telephone: c.phones.map((p) => p.tel),
+  email: c.emails,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Office 503, 5th Floor, Rigga Al Buteen Building, Al Maktoum Street, Al Muraqqabat',
+    addressLocality: 'Dubai',
+    addressRegion: 'Dubai',
+    addressCountry: 'AE',
+  },
+  areaServed: { '@type': 'City', name: 'Dubai' },
+  ...(Object.values(site.social).some(Boolean) ? { sameAs: Object.values(site.social).filter(Boolean) } : {}),
+  employee: site.team.map((m) => ({ '@type': 'Person', name: m.name.en, jobTitle: m.role.en, email: m.email })),
+};
+---
+<!doctype html>
+<html lang={t.lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={origin + paths.ar} />
+    <link rel="alternate" hreflang="en" href={origin + paths.en} />
+    <link rel="alternate" hreflang="x-default" href={origin + paths.ar} />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="color-scheme" content="dark" />
+
+    {preloadFonts.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {heroLogoBase && (
+      <link rel="preload" as="image" type="image/webp"
+        imagesrcset={logo!.widths.map((w) => `${heroLogoBase}-${w}.webp ${w}w`).join(', ')}
+        imagesizes="(min-width: 900px) 420px, 200px" fetchpriority="high" />
+    )}
+
+    {manifest.favicon === 'png' ? (
+      <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    ) : (
+      <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    )}
+    <link rel="apple-touch-icon" href={manifest.favicon === 'png' ? '/apple-touch-icon.png' : '/favicon.svg'} />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name[lang]} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.logoAlt} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_AE' : 'en_AE'} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_AE' : 'ar_AE'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.title} />
+    <meta name="twitter:description" content={t.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

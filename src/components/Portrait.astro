@@ -1,0 +1,23 @@
+---
+// Arch-framed team portrait. Falls back to an emblem placeholder until the photo is supplied.
+import manifest from '../generated/images.json';
+import Icon from './Icon.astro';
+
+interface Props { id: string; alt: string }
+const { id, alt } = Astro.props;
+const p = (manifest.portraits as Record<string, { widths: number[]; ratio: number; base: string }>)[id];
+const W = 320;
+const sizes = '(min-width: 760px) 320px, 80vw';
+const set = (ext: string) => p.widths.map((w) => `${p.base}-${w}.${ext} ${w}w`).join(', ');
+---
+<div class="arch">
+  {p ? (
+    <picture>
+      <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+      <img src={`${p.base}-${p.widths[0]}.jpg`} srcset={set('jpg')} sizes={sizes}
+        width={W} height={Math.round(W * p.ratio)} alt={alt} loading="lazy" decoding="async" />
+    </picture>
+  ) : (
+    <span class="arch__placeholder" role="img" aria-label={alt}><Icon name="scales" size={72} /></span>
+  )}
+</div>

@@ -1,0 +1,25 @@
+{
+  "name": "alnaqbi-advocates-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "images": "node scripts/process-images.mjs",
+    "dev": "node scripts/process-images.mjs && astro dev",
+    "build": "node scripts/process-images.mjs && astro build",
+    "preview": "astro preview",
+    "screenshots": "node scripts/screenshots.mjs screenshots"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/cairo": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "lighthouse": "^13.7.0",
+    "puppeteer-core": "^26.0.0"
+  }
+}
