@@ -373,3 +373,18 @@ a[href^='mailto:'] .ltr { white-space: normal; overflow-wrap: anywhere; display:
 @media (min-width: 1000px) { .cards--services:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .contact__btns .btn { flex-wrap: wrap; row-gap: 0; }
 @media (max-width: 429px) { .brand__name { display: none; } }
+
+/* ───────── Map ───────── */
+.map {
+  position: relative; margin-top: 1.25rem; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--card-shadow);
+  background: var(--bg-2);
+}
+.map__frame { display: block; width: 100%; height: clamp(300px, 45vw, 440px); border: 0; }
+.map__btn {
+  position: absolute; inset-inline-end: 1rem; bottom: 1rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+}
+@media (max-width: 559px) {
+  .map__btn { position: static; display: flex; width: 100%; border-radius: 0; }
+}

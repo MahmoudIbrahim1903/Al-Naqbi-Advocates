@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import Portrait from './Portrait.astro';
-import { site, whatsappUrl, mapsUrl, telHref } from '../site.config.mjs';
+import { site, whatsappUrl, mapsUrl, mapsEmbedUrl, telHref } from '../site.config.mjs';
 
 interface Props { lang: 'ar' | 'en' }
 const { lang } = Astro.props;
@@ -205,9 +205,6 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
               <span>{c.address[lang]}</span>
             </address>
             <div class="contact__btns">
-              <a class="btn btn--outline" href={mapsUrl()} target="_blank" rel="noopener">
-                <Icon name="pin" size={18} /><span>{t.contact.maps}</span><span class="sr-only"> {t.contact.newTab}</span>
-              </a>
               <a class="btn btn--wa" href={wa} target="_blank" rel="noopener">
                 <Icon name="whatsapp" size={20} /><span>{t.whatsapp}</span> <bdi dir="ltr" class="ltr">{c.phones[1].display}</bdi>
               </a>
@@ -227,6 +224,20 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
               </>
             )}
           </div>
+        </div>
+
+        <div class="map reveal">
+          <iframe
+            class="map__frame"
+            src={mapsEmbedUrl(lang)}
+            title={t.contact.mapTitle}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <a class="btn btn--gold map__btn" href={mapsUrl()} target="_blank" rel="noopener">
+            <Icon name="pin" size={18} /><span>{t.contact.maps}</span><span class="sr-only"> {t.contact.newTab}</span>
+          </a>
         </div>
       </div>
     </section>

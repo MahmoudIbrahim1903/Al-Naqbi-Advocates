@@ -49,7 +49,7 @@ const jsonLd = {
     addressCountry: 'AE',
   },
   geo: { '@type': 'GeoCoordinates', latitude: c.geo.lat, longitude: c.geo.lng },
-  hasMap: `https://www.google.com/maps/search/?api=1&query=${c.geo.lat},${c.geo.lng}`,
+  hasMap: c.mapsLink,
   areaServed: { '@type': 'City', name: 'Dubai' },
   ...(Object.values(site.social).some(Boolean) ? { sameAs: Object.values(site.social).filter(Boolean) } : {}),
   employee: site.team.map((m) => ({ '@type': 'Person', name: m.name.en, jobTitle: m.role.en, email: m.email })),

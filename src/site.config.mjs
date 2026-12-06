@@ -56,6 +56,9 @@ export const site = {
     },
     // Exact office location, used for the "Open in Maps" links and search-engine data.
     geo: { lat: 25.2612955, lng: 55.32135 },
+    // Google Maps link opened by the "Open in Maps" buttons.
+    mapsLink:
+      'https://www.google.com/maps/place/%D9%85%D8%B7%D8%B9%D9%85+%D8%B5%D8%AF%D9%81+%D8%AF%D8%A8%D9%8A%E2%80%AD/@25.2612955,55.32135,17z/data=!3m1!4b1!4m6!3m5!1s0x3e5f5cd03512b7cb:0xb547200a45cdbd9a!8m2!3d25.2612955!4d55.32135!16s%2Fg%2F11b7ztwjzn?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D',
   },
 
   // Social links. Leave "" to hide the icon.
@@ -309,6 +312,7 @@ export const site = {
         emails: 'البريد الإلكتروني',
         address: 'العنوان',
         maps: 'افتح في الخرائط',
+        mapTitle: 'خريطة موقع المكتب في المرقبات، دبي',
         social: 'تابعنا',
         newTab: '(يفتح في نافذة جديدة)',
       },
@@ -356,6 +360,7 @@ export const site = {
         emails: 'Email',
         address: 'Address',
         maps: 'Open in Maps',
+        mapTitle: 'Map of our office location in Al Muraqqabat, Dubai',
         social: 'Follow us',
         newTab: '(opens in a new tab)',
       },
@@ -373,8 +378,11 @@ export const whatsappUrl = (lang, service) => {
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
 };
 
-export const mapsUrl = () =>
-  `https://www.google.com/maps/search/?api=1&query=${site.contact.geo.lat},${site.contact.geo.lng}`;
+export const mapsUrl = () => site.contact.mapsLink;
+
+// Embeddable map centred on the office coordinates (no API key needed).
+export const mapsEmbedUrl = (lang) =>
+  `https://maps.google.com/maps?q=${site.contact.geo.lat},${site.contact.geo.lng}&z=17&hl=${lang}&output=embed`;
 
 export const telHref = (display) => {
   const d = display.replace(/[^\d+]/g, '');
