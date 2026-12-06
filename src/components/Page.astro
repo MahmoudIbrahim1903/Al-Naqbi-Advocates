@@ -45,6 +45,10 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
           <Icon name="globe" size={18} />
           <span>{t.switchLabel}</span>
         </a>
+        <button class="theme-toggle" type="button" aria-label={t.themeToLight}
+          data-theme-toggle data-to-light={t.themeToLight} data-to-dark={t.themeToDark}>
+          <Icon name="sun" size={20} class="i-sun" /><Icon name="moon" size={20} class="i-moon" />
+        </button>
         <a class="btn btn--wa btn--sm header__wa" href={wa} target="_blank" rel="noopener" aria-label={t.whatsappAria}>
           <Icon name="whatsapp" size={18} /><span class="header__wa-text">{t.whatsapp}</span>
         </a>
@@ -255,6 +259,21 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
     toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
     nav?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+    // Dark / light theme toggle (choice saved in localStorage; see the head script in Base.astro)
+    const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    const themeMeta = document.querySelector<HTMLMetaElement>('[data-theme-color]');
+    const applyTheme = (theme: 'dark' | 'light') => {
+      document.documentElement.dataset.theme = theme;
+      if (themeMeta) themeMeta.content = theme === 'light' ? '#faf7f0' : '#070b14';
+      if (themeBtn) themeBtn.setAttribute('aria-label', (theme === 'light' ? themeBtn.dataset.toDark : themeBtn.dataset.toLight) ?? '');
+    };
+    applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+    themeBtn?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch {}
+    });
 
     // Language switch keeps the current section hash
     document.querySelector<HTMLAnchorElement>('[data-lang-switch]')?.addEventListener('click', (e) => {

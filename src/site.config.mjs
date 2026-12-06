@@ -51,11 +51,11 @@ export const site = {
     },
 
     address: {
-      ar: 'دبي - المرقبات، شارع آل مكتوم، بناية رقة البطين، الطابق الخامس، مكتب 503',
-      en: 'Office 503, 5th Floor, Rigga Al Buteen Building, Al Maktoum Street, Al Muraqqabat, Dubai, UAE',
+      ar: 'دبي، المرقبات، شارع المكتوم، بناية رقة البطين، الطابق 5، مكتب رقم 503',
+      en: 'Office No. 503, Floor 5, Rigga Al Buteen Building, Al Maktoum Street, Al Muraqqabat, Dubai, UAE',
     },
-    // Google Maps search link (no API key). Replace with a pin link when available.
-    mapsQuery: 'Rigga Al Buteen Building, Al Maktoum Street, Al Muraqqabat, Dubai, UAE',
+    // Exact office location, used for the "Open in Maps" links and search-engine data.
+    geo: { lat: 25.2612955, lng: 55.32135 },
   },
 
   // Social links. Leave "" to hide the icon.
@@ -278,6 +278,8 @@ export const site = {
       nav: { about: 'من نحن', services: 'خدماتنا', team: 'فريقنا', contact: 'تواصل معنا' },
       navLabel: 'التنقل الرئيسي',
       menu: 'القائمة',
+      themeToLight: 'التبديل إلى الوضع الفاتح',
+      themeToDark: 'التبديل إلى الوضع الداكن',
       switchLabel: 'English',
       switchAria: 'View the site in English',
       whatsapp: 'واتساب',
@@ -323,6 +325,8 @@ export const site = {
       nav: { about: 'About', services: 'Services', team: 'Team', contact: 'Contact' },
       navLabel: 'Main navigation',
       menu: 'Menu',
+      themeToLight: 'Switch to light mode',
+      themeToDark: 'Switch to dark mode',
       switchLabel: 'العربية',
       switchAria: 'عرض الموقع باللغة العربية',
       whatsapp: 'WhatsApp',
@@ -370,7 +374,7 @@ export const whatsappUrl = (lang, service) => {
 };
 
 export const mapsUrl = () =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.mapsQuery)}`;
+  `https://www.google.com/maps/search/?api=1&query=${site.contact.geo.lat},${site.contact.geo.lng}`;
 
 export const telHref = (display) => {
   const d = display.replace(/[^\d+]/g, '');

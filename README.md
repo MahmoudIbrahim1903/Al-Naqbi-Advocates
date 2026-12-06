@@ -27,7 +27,7 @@ npm run preview   # serves dist/ locally to check the build
 | Extra phone number (coming later) | `contact.thirdPhone` — leave `""` to hide it |
 | Emails | `contact.emails` |
 | WhatsApp number and pre-filled messages | `contact.whatsapp` (digits only, e.g. `971589808955`), `contact.whatsappMessage` |
-| Address and Maps search text | `contact.address`, `contact.mapsQuery` |
+| Address and map location (lat/long) | `contact.address`, `contact.geo` |
 | Facebook and Instagram | `social.facebook`, `social.instagram` — an empty `""` hides the icon |
 | Services (add more by adding an object) | `services` |
 | Team members | `team` (names, roles, phones, email, alt text, photo crop) |
