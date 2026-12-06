@@ -64,15 +64,15 @@ export const site = {
     instagram: '',
   },
 
-  // Add more services by adding objects here. `icon` = 'scales' | 'consult'.
+  // Add more services by adding objects here. `icon` = any name defined in src/components/Icon.astro.
   services: [
     {
       id: 'advocacy',
       icon: 'scales',
-      title: { ar: 'المحاماة', en: 'Legal Advocacy' },
+      title: { ar: 'المحاماة والترافع', en: 'Legal Advocacy' },
       text: {
-        ar: 'التمثيل والمتابعة القانونية من قِبل محامٍ في دبي.',
-        en: 'Representation and legal follow-up by an advocate in Dubai.',
+        ar: 'التمثيل والمتابعة القانونية أمام المحاكم في دبي وسائر الإمارات.',
+        en: 'Representation and legal follow-up before the courts in Dubai and across the UAE.',
       },
     },
     {
@@ -80,8 +80,152 @@ export const site = {
       icon: 'consult',
       title: { ar: 'الاستشارات القانونية', en: 'Legal Consultations' },
       text: {
-        ar: 'رأي قانوني واضح قبل أن تتخذ قرارك. احجز عبر واتساب.',
-        en: 'A clear legal opinion before you decide. Book on WhatsApp.',
+        ar: 'رأي قانوني واضح ومكتوب قبل أن تتخذ قرارك. احجز عبر واتساب.',
+        en: 'A clear, written legal opinion before you decide. Book on WhatsApp.',
+      },
+    },
+    {
+      id: 'criminal',
+      icon: 'gavel',
+      title: { ar: 'القضايا الجزائية', en: 'Criminal Law' },
+      text: {
+        ar: 'الدفاع في القضايا الجنائية والجنح من مرحلة التحقيق حتى الحكم والاستئناف.',
+        en: 'Defence in criminal cases and misdemeanours, from investigation through judgment and appeal.',
+      },
+    },
+    {
+      id: 'family',
+      icon: 'family',
+      title: { ar: 'الأحوال الشخصية والأسرة', en: 'Family & Personal Status' },
+      text: {
+        ar: 'الزواج والطلاق والحضانة والنفقة والإرث، بسرية تامة واهتمام بمصلحة الأسرة.',
+        en: 'Marriage, divorce, custody, maintenance and inheritance, handled discreetly with the family in mind.',
+      },
+    },
+    {
+      id: 'civil',
+      icon: 'document',
+      title: { ar: 'القضايا المدنية', en: 'Civil Law' },
+      text: {
+        ar: 'المطالبات والتعويضات والنزاعات المدنية بين الأفراد والجهات.',
+        en: 'Civil claims, compensation and disputes between individuals and organisations.',
+      },
+    },
+    {
+      id: 'corporate',
+      icon: 'building',
+      title: { ar: 'قانون الشركات والتجارة', en: 'Corporate & Commercial Law' },
+      text: {
+        ar: 'تأسيس الشركات وعقود الشراكة والنزاعات التجارية وحوكمة الأعمال.',
+        en: 'Company matters, partnership agreements, commercial disputes and business governance.',
+      },
+    },
+    {
+      id: 'labour',
+      icon: 'briefcase',
+      title: { ar: 'قضايا العمل والعمال', en: 'Labour Law' },
+      text: {
+        ar: 'نزاعات عقود العمل والمستحقات ونهاية الخدمة، لأصحاب العمل والموظفين.',
+        en: 'Employment contract disputes, dues and end-of-service benefits, for employers and employees.',
+      },
+    },
+    {
+      id: 'property',
+      icon: 'home',
+      title: { ar: 'العقارات والإيجارات', en: 'Property & Tenancy' },
+      text: {
+        ar: 'نزاعات الإيجار والتملك والبيع والشراء أمام مراكز فض المنازعات الإيجارية والمحاكم.',
+        en: 'Tenancy, ownership and sale disputes before rental dispute centres and the courts.',
+      },
+    },
+    {
+      id: 'debt',
+      icon: 'coins',
+      title: { ar: 'تحصيل الديون', en: 'Debt Collection' },
+      text: {
+        ar: 'استرداد المبالغ المستحقة والشيكات المرتجعة ودياً أو قضائياً، وتنفيذ الأحكام.',
+        en: 'Recovering unpaid amounts and bounced cheques, amicably or through the courts, and enforcing judgments.',
+      },
+    },
+    {
+      id: 'accident',
+      icon: 'car',
+      title: { ar: 'تعويضات الحوادث', en: 'Accident Claims' },
+      text: {
+        ar: 'المطالبة بالتعويض عن الإصابات وحوادث الطرق وإصابات العمل ومطالبات التأمين.',
+        en: 'Compensation for personal injury, road accidents, workplace injuries and insurance claims.',
+      },
+    },
+    {
+      id: 'traffic',
+      icon: 'traffic',
+      title: { ar: 'المخالفات والقضايا المرورية', en: 'Traffic Law' },
+      text: {
+        ar: 'الاعتراض على المخالفات وسحب الرخص وقضايا المسؤولية عن الحوادث المرورية.',
+        en: 'Challenging traffic fines and licence suspensions, and liability in traffic collisions.',
+      },
+    },
+    {
+      id: 'arbitration',
+      icon: 'handshake',
+      title: { ar: 'التحكيم وتسوية النزاعات', en: 'Arbitration & Dispute Resolution' },
+      text: {
+        ar: 'التمثيل في إجراءات التحكيم والوساطة وتنفيذ أحكام التحكيم.',
+        en: 'Representation in arbitration and mediation, and enforcement of arbitral awards.',
+      },
+    },
+    {
+      id: 'maritime',
+      icon: 'anchor',
+      title: { ar: 'القانون البحري', en: 'Maritime Law' },
+      text: {
+        ar: 'نزاعات الشحن والسفن والبضائع والتأمين البحري.',
+        en: 'Disputes involving shipping, vessels, cargo and marine insurance.',
+      },
+    },
+    {
+      id: 'ip',
+      icon: 'bulb',
+      title: { ar: 'الملكية الفكرية', en: 'Intellectual Property' },
+      text: {
+        ar: 'حماية العلامات التجارية وحقوق المؤلف ومواجهة التعدي عليها.',
+        en: 'Protecting trademarks and copyright, and acting against infringement.',
+      },
+    },
+    {
+      id: 'contracts',
+      icon: 'pen',
+      title: { ar: 'صياغة العقود ومراجعتها', en: 'Contract Drafting & Review' },
+      text: {
+        ar: 'صياغة العقود ومراجعتها وتقييم مخاطرها القانونية قبل التوقيع.',
+        en: 'Drafting and reviewing contracts and assessing their legal risks before you sign.',
+      },
+    },
+    {
+      id: 'business-setup',
+      icon: 'flag',
+      title: { ar: 'تأسيس الأعمال', en: 'Business Setup' },
+      text: {
+        ar: 'الإجراءات القانونية لتأسيس الشركات في البر الرئيسي والمناطق الحرة.',
+        en: 'The legal steps of setting up a company on the mainland or in a free zone.',
+      },
+    },
+    {
+      id: 'tax',
+      icon: 'percent',
+      title: { ar: 'الضرائب وضريبة القيمة المضافة', en: 'Tax & VAT' },
+      text: {
+        ar: 'الاستشارات المتعلقة بضريبة القيمة المضافة وضريبة الشركات والاعتراض على القرارات الضريبية.',
+        en: 'Advice on VAT and corporate tax, and objections to tax decisions.',
+      },
+    },
+    {
+      id: 'bankruptcy',
+      icon: 'chartdown',
+      title: { ar: 'الإفلاس والتعثر المالي', en: 'Bankruptcy & Insolvency' },
+      text: {
+        ar: 'إجراءات الإفلاس والصلح الواقي وإعادة الهيكلة المالية للأفراد والشركات.',
+        en: 'Bankruptcy, protective composition and financial restructuring for individuals and companies.',
       },
     },
   ],
@@ -129,7 +273,7 @@ export const site = {
       dir: 'rtl',
       title: 'مؤسسة عبدالله النقبي للمحاماة والاستشارات القانونية | دبي',
       description:
-        'مؤسسة عبدالله النقبي للمحاماة والاستشارات القانونية في المرقبات، دبي. محاماة واستشارات قانونية، تواصل معنا مباشرة عبر واتساب أو الهاتف.',
+        'مؤسسة عبدالله النقبي للمحاماة والاستشارات القانونية في المرقبات، دبي. محاماة واستشارات في القضايا الجزائية والأسرية والمدنية والتجارية والعمالية والعقارية وغيرها. تواصل معنا عبر واتساب أو الهاتف.',
       skip: 'تخطَّ إلى المحتوى',
       nav: { about: 'من نحن', services: 'خدماتنا', team: 'فريقنا', contact: 'تواصل معنا' },
       navLabel: 'التنقل الرئيسي',
@@ -141,14 +285,14 @@ export const site = {
       call: 'اتصل بنا',
       hero: {
         eyebrow: 'دبي، الإمارات العربية المتحدة',
-        lead: 'محاماة واستشارات قانونية في دبي. تواصل معنا مباشرة عبر واتساب أو الهاتف.',
+        lead: 'محاماة واستشارات قانونية في دبي: القضايا الجزائية والأسرية والمدنية والتجارية والعمالية والعقارية وغيرها. تواصل معنا مباشرة عبر واتساب أو الهاتف.',
         whatsapp: 'ابدأ استشارتك عبر واتساب',
       },
       about: {
         title: 'من نحن',
         body: [
           'مؤسسة عبدالله النقبي للمحاماة والاستشارات القانونية مكتب محاماة في دبي، مقرّه منطقة المرقبات.',
-          'يقود المؤسسة المحامي عبدالله خلف النقبي والمستشار القانوني محيي الدين جاويش. نستمع إليك بعناية، ونقدّم لك رأياً قانونياً واضحاً.',
+          'يقود المؤسسة المحامي عبدالله خلف النقبي والمستشار القانوني محيي الدين جاويش. نستمع إليك بعناية، ونقدّم لك رأياً قانونياً واضحاً في مختلف مجالات القانون، للأفراد والشركات.',
         ],
       },
       services: { title: 'خدماتنا', ask: 'اسأل عبر واتساب' },
@@ -174,7 +318,7 @@ export const site = {
       dir: 'ltr',
       title: 'Abdullah Al Naqbi Advocates & Legal Consultants | Dubai',
       description:
-        'Abdullah Al Naqbi Advocates & Legal Consultants in Al Muraqqabat, Dubai. Legal advocacy and consultations. Reach us directly on WhatsApp or by phone.',
+        'Abdullah Al Naqbi Advocates & Legal Consultants in Al Muraqqabat, Dubai. Advocacy and legal advice in criminal, family, civil, corporate, labour, property law and more. Reach us on WhatsApp or by phone.',
       skip: 'Skip to content',
       nav: { about: 'About', services: 'Services', team: 'Team', contact: 'Contact' },
       navLabel: 'Main navigation',
@@ -186,14 +330,14 @@ export const site = {
       call: 'Call us',
       hero: {
         eyebrow: 'Dubai, United Arab Emirates',
-        lead: 'Legal advocacy and consultations in Dubai. Reach us directly on WhatsApp or by phone.',
+        lead: 'Legal advocacy and consultations in Dubai: criminal, family, civil, corporate, labour, property law and more. Reach us directly on WhatsApp or by phone.',
         whatsapp: 'Start your consultation on WhatsApp',
       },
       about: {
         title: 'About us',
         body: [
           'Abdullah Al Naqbi Advocates & Legal Consultants is a law firm based in Al Muraqqabat, Dubai.',
-          'The firm is led by Advocate Abdalla Khalaf Alnaqbi and Legal Advisor Mohi Al-Din Gawish. We listen carefully and give you clear legal advice.',
+          'The firm is led by Advocate Abdalla Khalaf Alnaqbi and Legal Advisor Mohi Al-Din Gawish. We listen carefully and give clear legal advice across a wide range of practice areas, for individuals and businesses.',
         ],
       },
       services: { title: 'Our services', ask: 'Ask on WhatsApp' },
@@ -218,8 +362,12 @@ export const site = {
 };
 
 // ── Helpers (no need to edit) ──────────────────────────────────────────
-export const whatsappUrl = (lang) =>
-  `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage[lang])}`;
+// Pass a service title to pre-fill the WhatsApp message with that service.
+export const whatsappUrl = (lang, service) => {
+  let msg = site.contact.whatsappMessage[lang];
+  if (service) msg += lang === 'ar' ? ` (بخصوص: ${service})` : ` (Regarding: ${service})`;
+  return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
+};
 
 export const mapsUrl = () =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.mapsQuery)}`;
