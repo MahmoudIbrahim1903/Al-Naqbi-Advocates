@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "portraits": "node scripts/enhance-portraits.mjs",
     "images": "node scripts/process-images.mjs",
     "dev": "node scripts/process-images.mjs && astro dev",
     "build": "node scripts/process-images.mjs && astro build",

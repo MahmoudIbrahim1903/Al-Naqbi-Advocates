@@ -239,7 +239,7 @@ export const site = {
     {
       id: 'abdalla',
       image: 'abdalla.jpg',
-      crop: { left: 0.12, top: 0.06, width: 0.76, height: 0.7 },
+      crop: { left: 0.04, top: 0.02, width: 0.92, height: 0.97 },
       name: { ar: 'المحامي عبدالله خلف النقبي', en: 'Abdalla Khalaf Alnaqbi' },
       role: { ar: 'محامٍ ومستشار قانوني', en: 'Advocate & Legal Consultant' },
       credential: null,
@@ -253,7 +253,7 @@ export const site = {
     {
       id: 'mohi',
       image: 'mohi.jpg',
-      crop: { left: 0.12, top: 0.06, width: 0.76, height: 0.7 },
+      crop: { left: 0.31, top: 0.06, width: 0.42, height: 0.495 },
       name: { ar: 'المستشار محيي الدين جاويش', en: 'Mohi Al-Din Gawish' },
       role: { ar: 'مستشار قانوني', en: 'Legal Advisor' },
       credential: {
