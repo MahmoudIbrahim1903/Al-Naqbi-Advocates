@@ -44,11 +44,33 @@
   --float-shadow: 0 8px 22px rgba(22, 33, 58, .22);
   color-scheme: light;
 }
-:root:lang(ar) {
+:lang(ar) {
   --font-body: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
   --font-head: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
   --lh: 1.8;
 }
+:lang(fa) {
+  --font-body: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-head: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --lh: 1.85;
+}
+/* Urdu is written in Nastaliq, which needs much taller lines. */
+:lang(ur) {
+  --font-body: 'Noto Nastaliq Urdu', 'Vazirmatn', 'Segoe UI', serif;
+  --font-head: 'Noto Nastaliq Urdu', 'Vazirmatn', 'Segoe UI', serif;
+  --lh: 2.3;
+}
+:lang(ru) {
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-head: 'Manrope', system-ui, sans-serif;
+}
+:lang(hi) {
+  --font-body: 'Urbanist', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-head: 'Urbanist', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --lh: 1.75;
+}
+/* Phone numbers and emails stay in a Latin face inside Urdu text. */
+:lang(ur) .ltr { font-family: 'Urbanist', system-ui, sans-serif; line-height: 1.4; }
 
 /* ───────── Base ───────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -68,7 +90,8 @@ img { height: auto; }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
 a:hover { color: var(--gold-hi); }
 h1, h2, h3 { margin: 0; font-family: var(--font-head); line-height: 1.25; font-weight: 700; }
-:lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.5; }
+:is(:lang(ar), :lang(fa), :lang(hi)) :is(h1, h2, h3) { line-height: 1.5; }
+:lang(ur) :is(h1, h2, h3) { line-height: 2; }
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 address { font-style: normal; }
@@ -122,7 +145,7 @@ main:focus { outline: none; }
   font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; color: var(--gold-hi);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-:lang(ar) .brand__name { font-size: 1rem; }
+:is(:lang(ar), :lang(fa), :lang(ur), :lang(ru), :lang(hi)) .brand__name { font-size: 1rem; }
 .nav { margin-inline-start: auto; }
 .nav ul { display: flex; gap: 0.25rem; }
 .nav a {
@@ -135,9 +158,23 @@ main:focus { outline: none; }
   display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding-inline: 0.85rem;
   border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.95rem;
 }
-.lang-switch:lang(ar) { font-family: 'Cairo', sans-serif; }
-.lang-switch:lang(en) { font-family: 'Urbanist', sans-serif; }
-.lang-switch:hover { border-color: var(--gold); }
+.lang-switch { cursor: pointer; list-style: none; color: var(--text); }
+.lang-switch::-webkit-details-marker { display: none; }
+.lang-switch:hover, .lang-menu[open] .lang-switch { border-color: var(--gold); }
+.lang-menu { position: relative; }
+.lang-menu__list {
+  position: absolute; top: calc(100% + 0.4rem); inset-inline-end: 0; z-index: 60;
+  min-width: 11rem; margin: 0; padding: 0.4rem; list-style: none;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--float-shadow);
+}
+.lang-menu__list a {
+  display: flex; align-items: center; min-height: 44px; padding-inline: 0.85rem; border-radius: 10px;
+  font-family: var(--font-body); font-weight: 600; line-height: 1.3; color: var(--text); text-decoration: none;
+}
+.lang-menu__list a:lang(ur) { line-height: 2; }
+.lang-menu__list a:hover { background: rgba(201, 162, 74, 0.1); color: var(--gold-hi); }
+.lang-menu__list a[aria-current] { color: var(--gold-hi); background: rgba(201, 162, 74, 0.14); }
 .theme-toggle {
   display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
   background: transparent; color: var(--gold-hi); border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
@@ -198,7 +235,7 @@ html:not(.js) .theme-toggle { display: none; }
 }
 .eyebrow::before, .eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--gold-grad); }
 .hero__title { font-size: clamp(1.65rem, 5.6vw, 3.35rem); color: var(--text); font-weight: 800; }
-:lang(en) .hero__title { font-size: clamp(1.9rem, 5.8vw, 3.5rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.12; }
+:is(:lang(en), :lang(fr), :lang(ru)) .hero__title { font-size: clamp(1.9rem, 5.8vw, 3.5rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.12; }
 .hero__lead { margin-top: 1rem; color: var(--muted); font-size: clamp(1.02rem, 2.4vw, 1.2rem); max-width: 40rem; margin-inline: auto; }
 .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.6rem; }
 .hero__ctas .btn { flex: 1 1 260px; max-width: 360px; }
@@ -229,7 +266,7 @@ html:not(.js) .theme-toggle { display: none; }
   font-size: clamp(1.7rem, 4.2vw, 2.5rem); color: var(--text); margin-bottom: 1.75rem;
   display: flex; align-items: center; gap: 1rem;
 }
-:lang(en) .section__title { font-size: clamp(1.8rem, 4.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.01em; }
+:is(:lang(en), :lang(fr), :lang(ru)) .section__title { font-size: clamp(1.8rem, 4.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.01em; }
 .section__title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); max-width: 160px; }
 [dir='rtl'] .section__title::after { background: linear-gradient(270deg, var(--line), transparent); }
 
@@ -256,7 +293,7 @@ html:not(.js) .theme-toggle { display: none; }
 }
 .icon-ring--sm { width: 40px; height: 40px; box-shadow: none; }
 .card__title { font-size: 1.45rem; margin-top: 1.1rem; color: var(--gold-hi); }
-:lang(en) .card__title { font-size: 1.4rem; }
+:is(:lang(en), :lang(fr), :lang(ru)) .card__title { font-size: 1.4rem; }
 .card__text { margin-top: 0.5rem; color: var(--muted); }
 .link-arrow {
   display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.1rem; min-height: 44px;
@@ -279,7 +316,7 @@ html:not(.js) .theme-toggle { display: none; }
 .arch img { object-fit: cover; object-position: center top; }
 .arch__placeholder { display: grid; place-items: center; background: var(--placeholder-bg); color: var(--gold); }
 .person__name { margin-top: 1.25rem; font-size: 1.35rem; color: var(--text); }
-:lang(en) .person__name { font-size: 1.4rem; }
+:is(:lang(en), :lang(fr), :lang(ru)) .person__name { font-size: 1.4rem; }
 .person__role { color: var(--gold); font-weight: 600; margin-top: 0.15rem; }
 .person__cred { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
 .person__contact { margin-top: 1rem; display: grid; gap: 0.15rem; justify-items: center; }
@@ -292,7 +329,7 @@ html:not(.js) .theme-toggle { display: none; }
 .band::before { content: ''; position: absolute; inset-inline: 0; top: -1px; height: 1px; background: var(--gold-grad); opacity: .7; }
 .band__inner { display: grid; gap: 1.5rem; align-items: center; text-align: center; }
 .band__title { font-size: clamp(1.6rem, 4.4vw, 2.4rem); color: var(--gold-hi); }
-:lang(en) .band__title { font-size: clamp(1.75rem, 4.4vw, 2.4rem); }
+:is(:lang(en), :lang(fr), :lang(ru)) .band__title { font-size: clamp(1.75rem, 4.4vw, 2.4rem); }
 .band__text { color: var(--muted); margin-top: 0.4rem; }
 .band__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
 .band__ctas .btn { flex: 1 1 180px; max-width: 260px; }
@@ -326,7 +363,7 @@ html:not(.js) .theme-toggle { display: none; }
 .footer__inner { display: grid; justify-items: center; gap: 0.6rem; text-align: center; }
 .footer .logo { width: 56px; }
 .footer__name { font-family: var(--font-head); font-weight: 700; color: var(--gold-hi); font-size: 1.1rem; }
-:lang(en) .footer__name { font-size: 1.15rem; }
+:is(:lang(en), :lang(fr), :lang(ru)) .footer__name { font-size: 1.15rem; }
 .footer__copy { color: var(--muted); font-size: 0.9rem; }
 
 /* ───────── Logo ───────── */

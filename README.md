@@ -2,7 +2,7 @@
 
 مؤسسة عبدالله النقبي للمحاماة والاستشارات القانونية
 
-A static, bilingual one-page site. Arabic is the default (`/`, right-to-left) and English is at `/en/` (left-to-right). It is built with [Astro](https://astro.build) and uses no backend, database or paid APIs.
+A static, multilingual one-page site in 7 languages. Arabic is the default at `/`. The others are English `/en/`, French `/fr/`, Russian `/ru/`, Hindi `/hi/`, Urdu `/ur/` and Persian `/fa/`. Arabic, Urdu and Persian are right-to-left. A language menu in the header switches between them and keeps the visitor on the same section. It is built with [Astro](https://astro.build) and uses no backend, database or paid APIs.
 
 ## Run and build
 
@@ -31,11 +31,16 @@ npm run preview   # serves dist/ locally to check the build
 | Facebook and Instagram | `social.facebook`, `social.instagram` — an empty `""` hides the icon |
 | Services (add more by adding an object) | `services` |
 | Team members | `team` (names, roles, phones, email, alt text, photo crop) |
-| All page wording, Arabic and English | `text.ar` and `text.en` |
+| Languages (order, menu label, direction) | `languages` — the first one is the default at `/` |
+| All page wording, per language | `text.ar`, `text.en`, `text.fr`, `text.ru`, `text.hi`, `text.ur`, `text.fa` |
 | Live domain (canonical URLs, sitemap, share image) | `url` — **set this before going live** |
 | Logo style | `logoMode`: `'transparent'` (cut-out) or `'panel'` (logo on a dark rounded panel) |
 
 Any empty value is not rendered, so you never get a dead icon or a blank row.
+
+Every translatable value (service titles, team roles, phone labels, address…) is an object with one entry per language code. When you add a service or a team member, fill in all 7 languages.
+
+**Fonts per script:** Urbanist (English, French, Latin text in Hindi), Manrope (Russian), Noto Sans Devanagari (Hindi), Cairo (Arabic), Vazirmatn (Persian), Noto Nastaliq Urdu (Urdu). They are self-hosted through `@fontsource`, and a page downloads only the fonts it uses.
 
 ## Images
 
@@ -71,7 +76,7 @@ After you set the real domain in `site.config.mjs` → `url`, rebuild so the can
 
 ```bash
 npm run build && npm run preview          # terminal 1
-node scripts/screenshots.mjs screenshots  # terminal 2: AR/EN at 320/390/768/1280 px
+node scripts/screenshots.mjs screenshots  # terminal 2: every language at 320/390/768/1280 px (LANGS=ar,en to limit)
 ```
 
 The screenshot script also reports any horizontal overflow and whether the hero WhatsApp button is visible without scrolling. Lighthouse: `npx lighthouse http://localhost:4321/ --form-factor=mobile`.
@@ -84,13 +89,13 @@ scripts/
   process-images.mjs    image pipeline (cut-out, crops, WebP, favicons, OG image)
   screenshots.mjs       QA screenshots
 src/
-  site.config.mjs       ← contact data, links, services, team, all text (AR + EN)
+  site.config.mjs       ← languages, contact data, links, services, team, all text
   components/Page.astro the one-page layout (header, hero, sections, footer, floating WhatsApp)
   components/Icon.astro inline SVG icons
   components/Logo.astro, Portrait.astro
   layouts/Base.astro    <head>: SEO, hreflang, Open Graph, JSON-LD, fonts
   pages/index.astro     Arabic page  (/)
-  pages/en/index.astro  English page (/en/)
+  pages/[lang]/index.astro  every other language (/en/, /fr/, /ru/, /hi/, /ur/, /fa/)
   pages/robots.txt.ts, site.webmanifest.ts
   styles/global.css     design tokens and all styles (CSS logical properties for RTL/LTR)
 ```

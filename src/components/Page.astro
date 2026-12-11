@@ -3,13 +3,12 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import Portrait from './Portrait.astro';
-import { site, whatsappUrl, mapsUrl, mapsEmbedUrl, telHref } from '../site.config.mjs';
+import { site, whatsappUrl, mapsUrl, mapsEmbedUrl, telHref, langInfo, langPath } from '../site.config.mjs';
 
-interface Props { lang: 'ar' | 'en' }
+interface Props { lang: string }
 const { lang } = Astro.props;
 const t = site.text[lang];
-const other = lang === 'ar' ? 'en' : 'ar';
-const otherPath = other === 'ar' ? '/' : '/en/';
+const current = langInfo(lang);
 const wa = whatsappUrl(lang);
 const c = site.contact;
 const phones = [
@@ -41,10 +40,20 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
       </nav>
 
       <div class="header__actions">
-        <a class="lang-switch" href={otherPath} hreflang={other} lang={other} aria-label={t.switchAria} data-lang-switch>
-          <Icon name="globe" size={18} />
-          <span>{t.switchLabel}</span>
-        </a>
+        <details class="lang-menu" data-lang-menu>
+          <summary class="lang-switch" aria-label={`${t.language}: ${current.label}`}>
+            <Icon name="globe" size={18} />
+            <span>{current.label}</span>
+          </summary>
+          <ul class="lang-menu__list" role="list">
+            {site.languages.map((l) => (
+              <li>
+                <a href={langPath(l.code)} hreflang={l.code} lang={l.code}
+                  aria-current={l.code === lang ? 'page' : undefined} data-lang-link>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
         <button class="theme-toggle" type="button" aria-label={t.themeToLight}
           data-theme-toggle data-to-light={t.themeToLight} data-to-dark={t.themeToDark}>
           <Icon name="sun" size={20} class="i-sun" /><Icon name="moon" size={20} class="i-moon" />
@@ -97,7 +106,7 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
         </li>
         <li>
           <Icon name="pin" size={20} />
-          <a href={mapsUrl()} target="_blank" rel="noopener">{lang === 'ar' ? 'المرقبات، دبي' : 'Al Muraqqabat, Dubai'}</a>
+          <a href={mapsUrl()} target="_blank" rel="noopener">{t.area}</a>
         </li>
       </ul>
     </div>
@@ -248,9 +257,7 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
       <Logo alt="" width={56} sizes="56px" />
       <p class="footer__name">{site.name[lang]}</p>
       <p class="footer__copy">
-        {lang === 'ar'
-          ? <>© <bdi>{year}</bdi> {site.name.ar}. {t.footer.rights}.</>
-          : <>© {year} {site.name.en}. {t.footer.rights}.</>}
+        © <bdi>{year}</bdi> {site.name[lang]}. {t.footer.rights}.
       </p>
     </div>
   </footer>
@@ -286,11 +293,17 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
       try { localStorage.setItem('theme', next); } catch {}
     });
 
-    // Language switch keeps the current section hash
-    document.querySelector<HTMLAnchorElement>('[data-lang-switch]')?.addEventListener('click', (e) => {
-      const a = e.currentTarget as HTMLAnchorElement;
-      if (location.hash) { e.preventDefault(); location.href = a.pathname + location.hash; }
+    // Language menu: close on outside click / Escape; switching keeps the current section hash
+    const langMenu = document.querySelector<HTMLDetailsElement>('[data-lang-menu]');
+    document.addEventListener('click', (e) => {
+      if (langMenu?.open && !langMenu.contains(e.target as Node)) langMenu.open = false;
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && langMenu?.open) { langMenu.open = false; langMenu.querySelector('summary')?.focus(); }
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((a) => a.addEventListener('click', (e) => {
+      if (location.hash) { e.preventDefault(); location.href = a.pathname + location.hash; }
+    }));
 
     // Subtle entrance animation (skipped entirely for reduced motion — see CSS)
     const items = document.querySelectorAll('.reveal');

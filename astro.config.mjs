@@ -8,7 +8,10 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
+      i18n: {
+        defaultLocale: site.languages[0].code,
+        locales: Object.fromEntries(site.languages.map((l) => [l.code, l.code])),
+      },
     }),
   ],
 });

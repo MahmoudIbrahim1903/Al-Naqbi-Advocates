@@ -1,7 +1,8 @@
-// QA helper: full-page screenshots of both languages at several widths.
+// QA helper: full-page screenshots of every language at several widths (LANGS=ar,en to limit).
 // Usage: npm run build && npm run preview  (in another terminal), then: node scripts/screenshots.mjs [outDir]
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
+import { site, langPath } from '../src/site.config.mjs';
 
 const BASE = process.env.BASE_URL || 'http://localhost:4321';
 const OUT = process.argv[2] || 'screenshots';
@@ -12,7 +13,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 const page = await browser.newPage();
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-for (const [lang, path] of [['ar', '/'], ['en', '/en/']]) {
+const langs = process.env.LANGS ? process.env.LANGS.split(',') : site.languages.map((l) => l.code);
+for (const [lang, path] of langs.map((c) => [c, langPath(c)])) {
   for (const w of widths) {
     await page.setViewport({ width: w, height: w < 700 ? 844 : 900, deviceScaleFactor: 1 });
     await page.goto(BASE + path, { waitUntil: 'networkidle0' });

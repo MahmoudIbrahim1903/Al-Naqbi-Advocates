@@ -12,22 +12,57 @@ import '@fontsource/urbanist/latin-500.css';
 import '@fontsource/urbanist/latin-600.css';
 import '@fontsource/urbanist/latin-700.css';
 import '@fontsource/urbanist/latin-800.css';
+// Fonts for the other scripts. Browsers only download a font a page actually uses.
+import '@fontsource/manrope/cyrillic-400.css';
+import '@fontsource/manrope/cyrillic-600.css';
+import '@fontsource/manrope/cyrillic-700.css';
+import '@fontsource/manrope/cyrillic-800.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/manrope/latin-700.css';
+import '@fontsource/manrope/latin-800.css';
+import '@fontsource/noto-sans-devanagari/devanagari-400.css';
+import '@fontsource/noto-sans-devanagari/devanagari-600.css';
+import '@fontsource/noto-sans-devanagari/devanagari-700.css';
+import '@fontsource/noto-sans-devanagari/devanagari-800.css';
+import '@fontsource/vazirmatn/arabic-400.css';
+import '@fontsource/vazirmatn/arabic-600.css';
+import '@fontsource/vazirmatn/arabic-700.css';
+import '@fontsource/vazirmatn/arabic-800.css';
+import '@fontsource/noto-nastaliq-urdu/arabic-400.css';
+import '@fontsource/noto-nastaliq-urdu/arabic-600.css';
+import '@fontsource/noto-nastaliq-urdu/arabic-700.css';
 import '../styles/global.css';
 import cairoArabic400 from '@fontsource/cairo/files/cairo-arabic-400-normal.woff2?url';
 import cairoArabic800 from '@fontsource/cairo/files/cairo-arabic-800-normal.woff2?url';
 import urbanist400 from '@fontsource/urbanist/files/urbanist-latin-400-normal.woff2?url';
 import urbanist700 from '@fontsource/urbanist/files/urbanist-latin-700-normal.woff2?url';
+import manrope400 from '@fontsource/manrope/files/manrope-cyrillic-400-normal.woff2?url';
+import manrope700 from '@fontsource/manrope/files/manrope-cyrillic-700-normal.woff2?url';
+import deva400 from '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff2?url';
+import deva700 from '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff2?url';
+import vazir400 from '@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2?url';
+import vazir800 from '@fontsource/vazirmatn/files/vazirmatn-arabic-800-normal.woff2?url';
+import nastaliq400 from '@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-400-normal.woff2?url';
+import nastaliq700 from '@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-700-normal.woff2?url';
 import manifest from '../generated/images.json';
-import { site } from '../site.config.mjs';
+import { site, defaultLang, langInfo, langPath } from '../site.config.mjs';
 
-interface Props { lang: 'ar' | 'en' }
+interface Props { lang: string }
 const { lang } = Astro.props;
 const t = site.text[lang];
+const info = langInfo(lang);
 const origin = site.url.replace(/\/$/, '');
-const paths = { ar: '/', en: '/en/' };
-const canonical = origin + paths[lang];
+const canonical = origin + langPath(lang);
 const ogImage = origin + (manifest.og ?? '/images/generated/og.png');
-const preloadFonts = lang === 'ar' ? [cairoArabic400, cairoArabic800] : [urbanist400, urbanist700];
+const fontsByLang: Record<string, string[]> = {
+  ar: [cairoArabic400, cairoArabic800],
+  ru: [manrope400, manrope700],
+  hi: [deva400, deva700],
+  fa: [vazir400, vazir800],
+  ur: [nastaliq400, nastaliq700],
+};
+const preloadFonts = fontsByLang[lang] ?? [urbanist400, urbanist700];
 const logo = manifest.logo as null | { widths: number[]; base: string };
 const heroLogoBase = logo ? (site.logoMode === 'panel' ? logo.base + '-panel' : logo.base) : null;
 
@@ -36,7 +71,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LegalService',
   name: site.name[lang],
-  alternateName: site.name[lang === 'ar' ? 'en' : 'ar'],
+  alternateName: site.languages.filter((l) => l.code !== lang).map((l) => site.name[l.code]),
   url: canonical,
   ...(logo ? { logo: origin + logo.base + '-' + logo.widths.at(-1) + '.png', image: ogImage } : { image: ogImage }),
   telephone: c.phones.map((p) => p.tel),
@@ -56,16 +91,15 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang={t.lang} dir={t.dir} data-theme="dark">
+<html lang={lang} dir={info.dir} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="ar" href={origin + paths.ar} />
-    <link rel="alternate" hreflang="en" href={origin + paths.en} />
-    <link rel="alternate" hreflang="x-default" href={origin + paths.ar} />
+    {site.languages.map((l) => <link rel="alternate" hreflang={l.code} href={origin + langPath(l.code)} />)}
+    <link rel="alternate" hreflang="x-default" href={origin + langPath(defaultLang)} />
     <meta name="theme-color" content="#070b14" data-theme-color />
     <meta name="color-scheme" content="dark light" />
     <script is:inline>
@@ -104,8 +138,8 @@ const jsonLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.logoAlt} />
-    <meta property="og:locale" content={lang === 'ar' ? 'ar_AE' : 'en_AE'} />
-    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_AE' : 'ar_AE'} />
+    <meta property="og:locale" content={info.ogLocale} />
+    {site.languages.filter((l) => l.code !== lang).map((l) => <meta property="og:locale:alternate" content={l.ogLocale} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={t.title} />
     <meta name="twitter:description" content={t.description} />

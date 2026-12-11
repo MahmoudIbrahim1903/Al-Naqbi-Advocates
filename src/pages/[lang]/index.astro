@@ -1,0 +1,12 @@
+---
+// Every language except the default one (Arabic, at "/") — e.g. /en/, /fr/, /ru/, /hi/, /ur/, /fa/.
+// Languages are listed in src/site.config.mjs → site.languages; all wording comes from that file too.
+import Page from '../../components/Page.astro';
+import { site, defaultLang } from '../../site.config.mjs';
+
+export function getStaticPaths() {
+  return site.languages.filter((l) => l.code !== defaultLang).map((l) => ({ params: { lang: l.code } }));
+}
+const { lang } = Astro.params;
+---
+<Page lang={lang} />
