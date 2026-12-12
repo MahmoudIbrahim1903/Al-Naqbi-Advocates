@@ -365,6 +365,8 @@ html:not(.js) .theme-toggle { display: none; }
 .footer__name { font-family: var(--font-head); font-weight: 700; color: var(--gold-hi); font-size: 1.1rem; }
 :is(:lang(en), :lang(fr), :lang(de), :lang(ru)) .footer__name { font-size: 1.15rem; }
 .footer__copy { color: var(--muted); font-size: 0.9rem; }
+.footer__socials { flex-wrap: wrap; justify-content: center; margin-top: 0.4rem; }
+.footer__socials .social { width: 42px; height: 42px; }
 
 /* ───────── Logo ───────── */
 .logo { display: block; }
