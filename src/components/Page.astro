@@ -15,10 +15,14 @@ const phones = [
   ...c.phones,
   ...(c.thirdPhone ? [{ id: 'third', tel: c.thirdPhone, display: c.thirdPhone, label: c.thirdPhoneLabel }] : []),
 ];
-const primaryCall = c.phones[0];
+// Every call button uses this number.
+const primaryCall = c.phones.find((p) => p.tel === '+971555568312') ?? c.phones[0];
+const waPhone = c.phones.find((p) => p.id === 'whatsapp') ?? c.phones[0];
 const socials = [
   { key: 'facebook', label: 'Facebook', url: site.social.facebook },
   { key: 'instagram', label: 'Instagram', url: site.social.instagram },
+  { key: 'tiktok', label: 'TikTok', url: site.social.tiktok },
+  { key: 'snapchat', label: 'Snapchat', url: site.social.snapchat },
 ].filter((s) => s.url);
 const year = new Date().getFullYear();
 const sections = ['about', 'services', 'team', 'contact'] as const;
@@ -98,11 +102,11 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
       <ul class="container strip__list">
         <li>
           <Icon name="whatsapp" size={20} />
-          <a href={wa} target="_blank" rel="noopener"><span class="strip__label">{t.whatsapp}</span> <bdi dir="ltr" class="ltr">{c.phones[1].display}</bdi></a>
+          <a href={wa} target="_blank" rel="noopener"><span class="strip__label">{t.whatsapp}</span> <bdi dir="ltr" class="ltr">{waPhone.display}</bdi></a>
         </li>
         <li>
           <Icon name="phone" size={20} />
-          <a href={telHref(c.phones[3].display)}><span class="strip__label">{c.phones[3].label[lang]}</span> <bdi dir="ltr" class="ltr">{c.phones[3].display}</bdi></a>
+          <a href={telHref(primaryCall.display)}><span class="strip__label">{primaryCall.label[lang]}</span> <bdi dir="ltr" class="ltr">{primaryCall.display}</bdi></a>
         </li>
         <li>
           <Icon name="pin" size={20} />
@@ -215,7 +219,7 @@ const sections = ['about', 'services', 'team', 'contact'] as const;
             </address>
             <div class="contact__btns">
               <a class="btn btn--wa" href={wa} target="_blank" rel="noopener">
-                <Icon name="whatsapp" size={20} /><span>{t.whatsapp}</span> <bdi dir="ltr" class="ltr">{c.phones[1].display}</bdi>
+                <Icon name="whatsapp" size={20} /><span>{t.whatsapp}</span> <bdi dir="ltr" class="ltr">{waPhone.display}</bdi>
               </a>
             </div>
             {socials.length > 0 && (
